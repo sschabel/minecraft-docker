@@ -1,0 +1,15 @@
+services:
+  minecraft:
+    container_name: minecraft
+    image: sschabel/minecraft:java-26.1.2
+    ports:
+      - "25565:25565/tcp"
+    # Volumes store your data between container upgrades
+    # Create /opt/minecraft/ with the right verison of Minecraft: Java Edition
+    # The /config directory needs to contain the server.jar as well as all the property and config files for the server
+    # The /worlds directory will contain subfolders containing the different world data
+    # This means you can switch worlds and configurations by updating the server.properties and the other config files
+    volumes:
+      - '/opt/minecraft/26.1.2/config:/config'
+      - '/opt/minecraft/26.1.2/worlds:/worlds'
+    restart: unless-stopped
